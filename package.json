@@ -65,10 +65,35 @@
     "configuration": {
       "title": "Claude Code AI Commit Message Button",
       "properties": {
+        "claude-code-ai-commit-message-button.authMode": {
+          "type": "string",
+          "default": "auto",
+          "enum": [
+            "auto",
+            "cli",
+            "apiKey"
+          ],
+          "enumDescriptions": [
+            "Use the Claude Code CLI when one is available, otherwise fall back to the Anthropic API",
+            "Always use the Claude Code CLI (no API key required)",
+            "Always use the Anthropic API (requires an API key)"
+          ],
+          "description": "How to reach Claude. The CLI reuses your existing Claude Code login, so no API key is needed."
+        },
+        "claude-code-ai-commit-message-button.cliPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the Claude Code CLI executable (optional - auto-detected from the Claude Code extension or PATH)"
+        },
+        "claude-code-ai-commit-message-button.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Your Anthropic API key, sent as x-api-key (optional - can also use the ANTHROPIC_API_KEY environment variable). Only used when falling back to the Anthropic API."
+        },
         "claude-code-ai-commit-message-button.authToken": {
           "type": "string",
           "default": "",
-          "description": "Your Anthropic API Auth Token (optional - can also use ANTHROPIC_AUTH_TOKEN environment variable)"
+          "description": "OAuth bearer token, sent as Authorization: Bearer (optional - can also use the ANTHROPIC_AUTH_TOKEN environment variable). For an API key use the apiKey setting instead."
         },
         "claude-code-ai-commit-message-button.baseUrl": {
           "type": "string",
@@ -77,8 +102,8 @@
         },
         "claude-code-ai-commit-message-button.model": {
           "type": "string",
-          "default": "claude-4-sonnet",
-          "description": "Claude model to use for generating commit messages"
+          "default": "",
+          "description": "Claude model to use for generating commit messages. Leave empty for the default. The CLI also accepts aliases such as \"sonnet\" or \"opus\"."
         },
         "claude-code-ai-commit-message-button.maxTokens": {
           "type": "number",
