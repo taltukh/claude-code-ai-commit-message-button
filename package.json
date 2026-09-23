@@ -107,6 +107,21 @@
           "type": "string",
           "default": "",
           "description": "Custom commit message template (used when commitFormat is 'custom')"
+        },
+        "claude-code-ai-commit-message-button.insertMode": {
+          "type": "string",
+          "default": "replace",
+          "enum": [
+            "replace",
+            "append",
+            "prepend"
+          ],
+          "enumDescriptions": [
+            "Replace the current commit message with the generated one",
+            "Add the generated message after the current commit message",
+            "Add the generated message before the current commit message"
+          ],
+          "description": "How the generated message is inserted into the commit message input box"
         }
       }
     }

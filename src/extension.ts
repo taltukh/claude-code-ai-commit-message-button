@@ -192,7 +192,15 @@ export function activate(context: vscode.ExtensionContext) {
 
             if (commitMessage) {
                 // Set the commit message in the specific repository's input box
-                targetRepo.inputBox.value = commitMessage;
+                const insertMode = vscode.workspace.getConfiguration('claude-code-ai-commit-message-button').get<string>('insertMode', 'replace');
+                const existing = targetRepo.inputBox.value.trim();
+                if (!existing || insertMode === 'replace') {
+                    targetRepo.inputBox.value = commitMessage;
+                } else if (insertMode === 'prepend') {
+                    targetRepo.inputBox.value = `${commitMessage}\n\n${existing}`;
+                } else {
+                    targetRepo.inputBox.value = `${existing}\n\n${commitMessage}`;
+                }
                 vscode.window.showInformationMessage(`Commit message set for ${targetRepo.rootUri.fsPath}!`);
             }
 
