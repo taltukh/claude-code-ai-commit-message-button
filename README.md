@@ -42,6 +42,7 @@ This extension contributes the following settings:
 * `claude-code-ai-commit-message-button.baseUrl`: Base URL for Anthropic API (optional - can also use ANTHROPIC_BASE_URL environment variable)
 * `claude-code-ai-commit-message-button.model`: Claude model to use (default: claude-4-sonnet)
 * `claude-code-ai-commit-message-button.maxTokens`: Maximum tokens for response (default: 200)
+* `claude-code-ai-commit-message-button.insertMode`: How the generated message is inserted into the commit message box: `replace` (default), `append` or `prepend`
 
 ## Privacy & Security
 
